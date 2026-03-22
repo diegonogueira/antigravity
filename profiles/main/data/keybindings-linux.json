@@ -1,0 +1,456 @@
+[
+    // ==================================================
+    // Navigation (Quick Open)
+    // ==================================================
+    {
+        "key": "ctrl+j",
+        "command": "quickInput.next",
+        "when": "inQuickOpen"
+    },
+    {
+        "key": "ctrl+k",
+        "command": "quickInput.previous",
+        "when": "inQuickOpen"
+    },
+    {
+        "key": "ctrl+[",
+        "command": "workbench.action.closeQuickOpen",
+        "when": "inQuickOpen"
+    },
+    {
+        "key": "ctrl+[",
+        "command": "closeFindWidget",
+        "when": "editorFocus && findWidgetVisible"
+    },
+    // ==================================================
+    // Window — Navegação entre painéis (ctrl+w)
+    // ==================================================
+    // H: chat → editor(last) → editor(prev) → sidebar
+    {
+        "key": "ctrl+w ctrl+h",
+        "command": "workbench.action.focusLastEditorGroup",
+        "when": "composerFocused || focusedView =~ /^workbench.panel.aichat.view/"
+    },
+    {
+        "key": "ctrl+w ctrl+h",
+        "command": "workbench.action.focusLastEditorGroup",
+        "when": "inChatInput"
+    },
+    {
+        "key": "ctrl+w ctrl+h",
+        "command": "workbench.action.focusLeftGroup",
+        "when": "editorFocus && activeEditorGroupIndex > 1"
+    },
+    {
+        "key": "ctrl+w ctrl+h",
+        "command": "workbench.action.focusSideBar",
+        "when": "terminalFocus || sideBarFocus || activeEditorGroupIndex == 1"
+    },
+    // L: sidebar → editor(first) → editor(next) → chat
+    {
+        "key": "ctrl+w ctrl+l",
+        "command": "workbench.panel.chat",
+        "when": "editorFocus && activeEditorGroupLast"
+    },
+    {
+        "key": "ctrl+w ctrl+l",
+        "command": "workbench.action.focusRightGroup",
+        "when": "editorFocus && !activeEditorGroupLast"
+    },
+    {
+        "key": "ctrl+w ctrl+l",
+        "command": "workbench.action.focusFirstEditorGroup",
+        "when": "sideBarFocus"
+    },
+    {
+        "key": "ctrl+w ctrl+l",
+        "command": "workbench.action.focusActiveEditorGroup",
+        "when": "terminalFocus"
+    },
+    // J/K: editor ↔ terminal
+    {
+        "key": "ctrl+w ctrl+j",
+        "command": "terminal.focus"
+    },
+    {
+        "key": "ctrl+w ctrl+k",
+        "command": "workbench.action.focusActiveEditorGroup",
+        "when": "terminalFocus"
+    },
+    // Close
+    {
+        "key": "ctrl+w ctrl+w",
+        "command": "workbench.action.closeActiveEditor"
+    },
+    {
+        "key": "ctrl+w ctrl+shift+q",
+        "command": "workbench.action.closeAllGroups"
+    },
+    // ==================================================
+    // Toggle — Mostrar/esconder painéis (ctrl+t)
+    // ==================================================
+    {
+        "key": "ctrl+t ctrl+s",
+        "command": "workbench.action.toggleSidebarVisibility"
+    },
+    {
+        "key": "ctrl+t ctrl+;",
+        "command": "workbench.action.togglePanel"
+    },
+    {
+        "key": "ctrl+t ctrl+a",
+        "command": "workbench.action.toggleAuxiliaryBar"
+    },
+    {
+        "key": "ctrl+t ctrl+m",
+        "command": "workbench.action.toggleMaximizedPanel"
+    },
+    {
+        "key": "ctrl+t ctrl+m",
+        "command": "runCommands",
+        "args": {
+            "commands": [
+                "workbench.action.toggleMaximizedPanel",
+                "workbench.action.focusActiveEditorGroup"
+            ]
+        },
+        "when": "panelMaximized"
+    },
+    {
+        "key": "ctrl+t ctrl+m",
+        "command": "workbench.action.toggleMaximizedPanel",
+        "when": "terminalFocus"
+    },
+    // ==================================================
+    // Test — Rodar testes Elixir, major-mode (ctrl+,)
+    // ==================================================
+    {
+        "key": "ctrl+, ctrl+,",
+        "command": "runCommands",
+        "args": {
+            "commands": [
+                "extension.elixirRunTestAtCursor",
+                "workbench.action.terminal.clear"
+            ]
+        }
+    },
+    {
+        "key": "ctrl+, ctrl+b",
+        "command": "runCommands",
+        "args": {
+            "commands": [
+                "extension.elixirRunTestFile",
+                "workbench.action.terminal.clear"
+            ]
+        }
+    },
+    {
+        "key": "ctrl+, ctrl+f",
+        "command": "runCommands",
+        "args": {
+            "commands": [
+                "extension.elixirRunTestFolder",
+                "workbench.action.terminal.clear"
+            ]
+        }
+    },
+    {
+        "key": "ctrl+, ctrl+p",
+        "command": "runCommands",
+        "args": {
+            "commands": [
+                "extension.elixirRunTestSuite",
+                "workbench.action.terminal.clear"
+            ]
+        }
+    },
+    {
+        "key": "ctrl+, ctrl+r",
+        "command": "runCommands",
+        "args": {
+            "commands": [
+                "extension.rerunLastCommand",
+                "workbench.action.terminal.clear"
+            ]
+        }
+    },
+    // ==================================================
+    // File — Operações no arquivo atual (ctrl+f)
+    // ==================================================
+    {
+        "key": "ctrl+f ctrl+s",
+        "command": "workbench.action.files.save",
+        "when": "editorFocus"
+    },
+    {
+        "key": "ctrl+f ctrl+f",
+        "command": "editor.action.formatDocument",
+        "when": "editorFocus"
+    },
+    {
+        "key": "ctrl+f ctrl+n",
+        "command": "workbench.action.files.newUntitledFile",
+        "when": "editorFocus",
+        "args": {
+            "viewType": ""
+        }
+    },
+    {
+        "key": "ctrl+f ctrl+/",
+        "command": "actions.find",
+        "when": "editorFocus"
+    },
+    // ==================================================
+    // Project — Navegação entre arquivos e projetos (ctrl+p)
+    // ==================================================
+    {
+        "key": "ctrl+p ctrl+f",
+        "command": "workbench.action.quickOpen"
+    },
+    {
+        "key": "ctrl+p ctrl+r",
+        "command": "workbench.action.quickOpenPreviousRecentlyUsedEditor"
+    },
+    {
+        "key": "ctrl+p ctrl+b",
+        "command": "workbench.action.showAllEditorsByMostRecentlyUsed"
+    },
+    {
+        "key": "ctrl+p ctrl+o",
+        "command": "workbench.action.openRecent"
+    },
+    {
+        "key": "ctrl+p ctrl+p",
+        "command": "runCommands",
+        "args": {
+            "commands": [
+                "workbench.action.quickOpenPreviousRecentlyUsedEditorInGroup",
+                "list.select"
+            ]
+        }
+    },
+    {
+        "key": "ctrl+p ctrl+e",
+        "command": "workbench.view.explorer"
+    },
+    {
+        "key": "ctrl+p ctrl+c",
+        "command": "workbench.view.scm"
+    },
+    {
+        "key": "ctrl+p ctrl+s",
+        "command": "workbench.action.findInFiles"
+    },
+    {
+        "key": "ctrl+p ctrl+x",
+        "command": "workbench.view.extensions"
+    },
+    {
+        "key": "ctrl+p ctrl+,",
+        "command": "workbench.action.openSettingsJson"
+    },
+    {
+        "key": "ctrl+p ctrl+k",
+        "command": "workbench.action.openGlobalKeybindingsFile"
+    },
+    {
+        "key": "ctrl+p ctrl+g",
+        "command": "git-graph.view"
+    },
+    {
+        "key": "ctrl+p ctrl+w",
+        "command": "git.openWorktreeInNewWindow"
+    },
+    {
+        "key": "ctrl+p ctrl+n",
+        "command": "git.createWorktree"
+    },
+    {
+        "key": "ctrl+p ctrl+d",
+        "command": "git.deleteWorktree"
+    },
+    // ==================================================
+    // Go to — Navegação semântica no código (ctrl+g)
+    // ==================================================
+    {
+        "key": "ctrl+g ctrl+t",
+        "command": "extension.elixirJumpToTest"
+    },
+    {
+        "key": "ctrl+g ctrl+n",
+        "command": "altr.switchToNextFile"
+    },
+    // ==================================================
+    // Terminal — Ações dentro do terminal (ctrl+;)
+    // ==================================================
+    {
+        "key": "ctrl+; ctrl+n",
+        "command": "workbench.action.terminal.new"
+    },
+    {
+        "key": "ctrl+; ctrl+d",
+        "command": "workbench.action.terminal.kill"
+    },
+    {
+        "key": "ctrl+; ctrl+c",
+        "command": "workbench.action.terminal.clear"
+    },
+    {
+        "key": "ctrl+; ctrl+j",
+        "command": "workbench.action.terminal.focusNext",
+        "when": "terminalFocus"
+    },
+    {
+        "key": "ctrl+; ctrl+k",
+        "command": "workbench.action.terminal.focusPrevious",
+        "when": "terminalFocus"
+    },
+    {
+        "key": "ctrl+; ctrl+r",
+        "command": "workbench.action.terminal.rename",
+        "when": "terminalFocus"
+    },
+    // ==================================================
+    // AI — Chat, inline chat e Claude (ctrl+a)
+    // ==================================================
+    {
+        "key": "ctrl+a ctrl+l",
+        "command": "workbench.panel.chat"
+    },
+    {
+        "key": "ctrl+a ctrl+i",
+        "command": "inlineChat.start",
+        "when": "editorFocus && !composerBarIsVisible"
+    },
+    {
+        "key": "ctrl+a ctrl+;",
+        "command": "claudeVSCodeSidebar.focus"
+    },
+    {
+        "key": "ctrl+[",
+        "command": "inlineChat2.close",
+        "when": "chatInputHasFocus && inlineChatHasEditsAgent && inlineChatVisible && config.inlineChat.renderMode != 'hover' || chatInputHasFocus && inlineChatHasNotebookAgent && inlineChatVisible && activeEditor == 'workbench.editor.notebook' && config.inlineChat.renderMode != 'hover' || editorFocus && inlineChatHasEditsAgent && inlineChatVisible && !chatEdits.hasEditorModifications && config.inlineChat.renderMode != 'hover' || editorFocus && inlineChatHasNotebookAgent && inlineChatVisible && !chatEdits.hasEditorModifications && activeEditor == 'workbench.editor.notebook' && config.inlineChat.renderMode != 'hover'"
+    },
+    {
+        "key": "ctrl+[",
+        "command": "workbench.action.terminal.chat.close",
+        "when": "chatIsEnabled && terminalChatFocus && terminalChatVisible || chatIsEnabled && terminalChatVisible && terminalFocus"
+    },
+    // ==================================================
+    // Multiple Cursors
+    // ==================================================
+    {
+        "key": "ctrl+n",
+        "command": "editor.action.addSelectionToNextFindMatch",
+        "when": "editorFocus"
+    },
+    {
+        "key": "ctrl+x",
+        "command": "editor.action.moveSelectionToNextFindMatch",
+        "when": "editorFocus"
+    },
+    {
+        "key": "ctrl+8",
+        "command": "editor.action.selectHighlights",
+        "when": "editorFocus"
+    },
+    // ==================================================
+    // Disabled — Bindings padrão desabilitados
+    // ==================================================
+    {
+        "key": "ctrl+a",
+        "command": "-editor.action.selectAll"
+    },
+    {
+        "key": "ctrl+oem_comma",
+        "command": "-workbench.action.openSettings"
+    },
+    {
+        "key": "ctrl+k ctrl+p",
+        "command": "-workbench.action.showAllEditors"
+    },
+    {
+        "key": "ctrl+b",
+        "command": "-extension.vim_ctrl+b",
+        "when": "editorTextFocus && vim.active && vim.use<C-b> && !inDebugRepl && vim.mode != 'Insert'"
+    },
+    {
+        "key": "ctrl+oem_3",
+        "command": "-workbench.action.terminal.toggleTerminal",
+        "when": "terminal.active"
+    },
+    {
+        "key": "ctrl+b",
+        "command": "-workbench.action.toggleSidebarVisibility"
+    },
+    {
+        "key": "ctrl+n",
+        "command": "-workbench.action.files.newUntitledFile"
+    },
+    {
+        "key": "ctrl+n",
+        "command": "-extension.vim_ctrl+n",
+        "when": "editorTextFocus && vim.active && vim.use<C-n> && !inDebugRepl || vim.active && vim.use<C-n> && !inDebugRepl && vim.mode == 'CommandlineInProgress' || vim.active && vim.use<C-n> && !inDebugRepl && vim.mode == 'SearchInProgressMode'"
+    },
+    {
+        "key": "ctrl+f",
+        "command": "-extension.vim_ctrl+f",
+        "when": "editorTextFocus && vim.active && vim.use<C-f> && !inDebugRepl && vim.mode != 'Insert'"
+    },
+    {
+        "key": "ctrl+k e",
+        "command": "-workbench.files.action.focusOpenEditorsView",
+        "when": "workbench.explorer.openEditorsView.active"
+    },
+    {
+        "key": "ctrl+e",
+        "command": "-composer.showBackgroundAgentHistory",
+        "when": "backgroundComposerEnabled"
+    },
+    {
+        "key": "ctrl+e",
+        "command": "-composer.showBackgroundAgentHistory",
+        "when": "backgroundComposerEnabled || showBackgroundAgentHistoryAction"
+    },
+    {
+        "key": "ctrl+k",
+        "command": "-aipopup.action.modal.generate",
+        "when": "editorFocus && !composerBarIsVisible"
+    },
+    {
+        "key": "ctrl+k",
+        "command": "-cursorai.action.generateInTerminal",
+        "when": "terminalFocus && terminalHasBeenCreated || terminalFocus && terminalProcessSupported || terminalHasBeenCreated && terminalPromptBarVisible || terminalProcessSupported && terminalPromptBarVisible"
+    },
+    {
+        "key": "ctrl+e",
+        "command": "-cursor.toggleAgentWindowIDEUnification",
+        "when": "cursor.agentIdeUnification.featureGate && workbenchState != 'empty'"
+    },
+    {
+        "key": "ctrl+e",
+        "command": "-editor.action.toggleScreenReaderAccessibilityMode",
+        "when": "accessibilityHelpIsShown"
+    },
+    {
+        "key": "ctrl+y",
+        "command": "-editor.action.inlineDiffs.acceptPartialEdit",
+        "when": "editorTextFocus && inlineDiffs.activeEditorWithDiffs"
+    },
+    {
+        "key": "ctrl+l",
+        "command": "-workbench.action.terminal.clear"
+    },
+    {
+        "key": "ctrl+shift+l",
+        "command": "-git-graph.view"
+    },
+    {
+        "key": "ctrl+l",
+        "command": "-workbench.panel.chat"
+    },
+    {
+        "key": "ctrl+i",
+        "command": "-inlineChat.start"
+    }
+]

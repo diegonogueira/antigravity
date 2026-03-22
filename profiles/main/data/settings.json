@@ -1,0 +1,947 @@
+{
+    // ==========================================================
+    // Editor — Aparência e comportamento do editor
+    // ==========================================================
+    "editor.fontSize": 16,
+    "editor.cursorBlinking": "solid",
+    "editor.minimap.enabled": false,
+    "editor.stickyScroll.enabled": false,
+    "editor.occurrencesHighlight": "off",
+    "editor.matchBrackets": "never",
+    "editor.hover.enabled": "off",
+    "editor.bracketPairColorization.enabled": true,
+    "editor.inlineSuggest.enabled": true,
+    "editor.tokenColorCustomizations": {
+        "textMateRules": [
+            {
+                "scope": "comment.documentation.attribute.elixir",
+                "settings": {
+                    "foreground": "#78787820"
+                }
+            }
+        ]
+    },
+    // ==========================================================
+    // Editor — Autocomplete e sugestões
+    // ==========================================================
+    "editor.quickSuggestions": {
+        "other": true,
+        "comments": true,
+        "strings": true
+    },
+    "editor.quickSuggestionsDelay": 0,
+    "editor.suggestOnTriggerCharacters": true,
+    "editor.suggest.localityBonus": true,
+    "editor.wordBasedSuggestions": "matchingDocuments",
+    // ==========================================================
+    // Workbench — Tema, layout e cores
+    // ==========================================================
+    "workbench.colorTheme": "One Dark Pro Mix",
+    "workbench.editor.showTabs": "single",
+    "workbench.activityBar.location": "hidden",
+    "workbench.colorCustomizations": {
+        "editorCursor.foreground": "#ccc",
+        "panel.background": "#22252B",
+        "panel.border": "#22252B"
+    },
+    "window.zoomLevel": 0.4,
+    "window.newWindowDimensions": "maximized",
+    "window.commandCenter": true,
+    // ==========================================================
+    // Terminal — Fonte, scroll e comportamento
+    // ==========================================================
+    "terminal.integrated.fontSize": 14,
+    "terminal.integrated.scrollback": 5000,
+    "terminal.integrated.tabs.enabled": true,
+    "terminal.integrated.persistentSessionReviveProcess": "never",
+    // ==========================================================
+    // Elixir / Phoenix — Linguagem, formatação e LSP
+    // ==========================================================
+    "elixirLS.suggestSpecs": false,
+    "elixirLS.dialyzerEnabled": false,
+    "[elixir]": {
+        "editor.formatOnSave": false,
+        "editor.tabSize": 2,
+        "editor.defaultFormatter": "JakeBecker.elixir-ls",
+        "editor.language.colorizedBracketPairs": [
+            [
+                "{",
+                "}"
+            ],
+            [
+                "[",
+                "]"
+            ],
+            [
+                "(",
+                ")"
+            ]
+        ]
+    },
+    "[phoenix-heex]": {
+        "editor.formatOnSave": false,
+        "editor.tabSize": 2,
+        "editor.defaultFormatter": "RoyalMist.vscode-eex-format"
+    },
+    "files.associations": {
+        "*.heex": "phoenix-heex"
+    },
+    "emmet.includeLanguages": {
+        "phoenix-heex": "html",
+        "elixir": "html"
+    },
+    "tailwindCSS.includeLanguages": {
+        "phoenix-heex": "html",
+        "elixir": "html"
+    },
+    // ==========================================================
+    // HTML
+    // ==========================================================
+    "[html]": {
+        "editor.defaultFormatter": "vscode.html-language-features"
+    },
+    // ==========================================================
+    // Vim — Configurações gerais
+    // ==========================================================
+    "vim.useSystemClipboard": true,
+    "vim.camelCaseMotion.enable": true,
+    "vim.easymotion": true,
+    "vim.leader": "<space>",
+    "vim.hlsearch": true,
+    "vim.visualstar": true,
+    "vim.surround": true,
+    "vim.smartRelativeLine": true,
+    // ==========================================================
+    // Vim — Visual mode bindings
+    // ==========================================================
+    "vim.visualModeKeyBindingsNonRecursive": [
+        // Black hole delete/change (não polui o register)
+        {
+            "before": [
+                "d"
+            ],
+            "after": [
+                "\"",
+                "_",
+                "d"
+            ]
+        },
+        {
+            "before": [
+                "c"
+            ],
+            "after": [
+                "\"",
+                "_",
+                "c"
+            ]
+        },
+        // Expand selection: ij = inner scope, aj = outer scope
+        {
+            "before": [
+                "i",
+                "j"
+            ],
+            "commands": [
+                "expand-selection-to-scope.expand"
+            ]
+        },
+        {
+            "before": [
+                "a",
+                "j"
+            ],
+            "commands": [
+                "expand-selection-to-scope.expand",
+                "expand-selection-to-scope.expand"
+            ]
+        },
+        // Quote text objects: iq = inner quote, aq = outer quote
+        {
+            "before": [
+                "i",
+                "q"
+            ],
+            "commands": [
+                "extension.selectEitherQuote"
+            ]
+        },
+        {
+            "before": [
+                "a",
+                "q"
+            ],
+            "commands": [
+                "extension.selectEitherQuote",
+                "expand_region"
+            ]
+        },
+        // Expand/shrink region
+        {
+            "before": [
+                "leader",
+                "r"
+            ],
+            "commands": [
+                "expand_region"
+            ]
+        },
+        {
+            "before": [
+                "leader",
+                "R"
+            ],
+            "commands": [
+                "undo_expand_region"
+            ]
+        },
+        // CamelCase motion (w/e/b → subword, iw = inner subword, io = inner word)
+        {
+            "before": [
+                "w"
+            ],
+            "after": [
+                "leader",
+                "w"
+            ]
+        },
+        {
+            "before": [
+                "e"
+            ],
+            "after": [
+                "leader",
+                "e"
+            ]
+        },
+        {
+            "before": [
+                "b"
+            ],
+            "after": [
+                "leader",
+                "b"
+            ]
+        },
+        {
+            "before": [
+                "i",
+                "w"
+            ],
+            "after": [
+                "i",
+                "leader",
+                "w"
+            ]
+        },
+        {
+            "before": [
+                "i",
+                "o"
+            ],
+            "after": [
+                "i",
+                "w"
+            ]
+        },
+        // Argument text objects: i,/a, → inner/outer argument
+        {
+            "before": [
+                "i",
+                ","
+            ],
+            "after": [
+                "i",
+                "a"
+            ]
+        },
+        {
+            "before": [
+                "a",
+                ","
+            ],
+            "after": [
+                "a",
+                "a"
+            ]
+        },
+        // Undo/redo em visual mode
+        {
+            "before": [
+                "u"
+            ],
+            "after": [],
+            "commands": [
+                "undo"
+            ]
+        },
+        {
+            "before": [
+                "<C-r>"
+            ],
+            "after": [],
+            "commands": [
+                "redo"
+            ]
+        },
+        // EasyMotion
+        {
+            "before": [
+                "leader",
+                "leader"
+            ],
+            "after": [
+                "leader",
+                "leader",
+                "s"
+            ]
+        },
+        {
+            "before": [
+                "leader",
+                "l"
+            ],
+            "after": [
+                "leader",
+                "leader",
+                "leader",
+                "b",
+                "d",
+                "j",
+                "k"
+            ]
+        },
+        {
+            "before": [
+                "leader",
+                "w"
+            ],
+            "after": [
+                "leader",
+                "leader",
+                "leader",
+                "b",
+                "d",
+                "w"
+            ]
+        },
+        {
+            "before": [
+                "leader",
+                "W"
+            ],
+            "after": [
+                "leader",
+                "leader",
+                "leader",
+                "j"
+            ]
+        },
+        {
+            "before": [
+                "leader",
+                "j"
+            ],
+            "after": [
+                "leader",
+                "leader",
+                "j"
+            ]
+        },
+        {
+            "before": [
+                "leader",
+                "k"
+            ],
+            "after": [
+                "leader",
+                "leader",
+                "k"
+            ]
+        },
+        // Yank preservando seleção, paste sem poluir register
+        {
+            "before": [
+                "y"
+            ],
+            "after": [
+                "y",
+                "g",
+                "v",
+                "<ESC>"
+            ]
+        },
+        {
+            "before": [
+                "p"
+            ],
+            "after": [
+                "\"",
+                "_",
+                "c",
+                "<C-v>",
+                "<ESC>"
+            ]
+        },
+        // Comment toggle
+        {
+            "before": [
+                "<leader>",
+                ";"
+            ],
+            "commands": [
+                "editor.action.commentLine"
+            ]
+        }
+    ],
+    // ==========================================================
+    // Vim — Normal mode bindings
+    // ==========================================================
+    "vim.normalModeKeyBindingsNonRecursive": [
+        // Black hole delete/change (não polui o register)
+        {
+            "before": [
+                "D"
+            ],
+            "after": [
+                "\"",
+                "_",
+                "D"
+            ]
+        },
+        {
+            "before": [
+                "d"
+            ],
+            "after": [
+                "\"",
+                "_",
+                "d"
+            ]
+        },
+        {
+            "before": [
+                "d",
+                "d"
+            ],
+            "after": [
+                "\"",
+                "_",
+                "d",
+                "d"
+            ]
+        },
+        {
+            "before": [
+                "x"
+            ],
+            "after": [
+                "\"",
+                "_",
+                "x"
+            ]
+        },
+        {
+            "before": [
+                "X"
+            ],
+            "after": [
+                "\"",
+                "_",
+                "X"
+            ]
+        },
+        {
+            "before": [
+                "c"
+            ],
+            "after": [
+                "\"",
+                "_",
+                "c"
+            ]
+        },
+        {
+            "before": [
+                "C"
+            ],
+            "after": [
+                "\"",
+                "_",
+                "C"
+            ]
+        },
+        {
+            "before": [
+                "c",
+                "c"
+            ],
+            "after": [
+                "\"",
+                "_",
+                "c",
+                "c"
+            ]
+        },
+        // Expand selection: <leader>r = expand scope
+        {
+            "before": [
+                "leader",
+                "r"
+            ],
+            "commands": [
+                "expand-selection-to-scope.expand"
+            ]
+        },
+        // Scope text objects: cij/caj/dij/daj = change/delete inner/outer scope
+        {
+            "before": [
+                "c",
+                "i",
+                "j"
+            ],
+            "after": [
+                "\"",
+                "_"
+            ],
+            "commands": [
+                "expand-selection-to-scope.expand",
+                "extension.vim_delete",
+                "extension.vim_insert"
+            ]
+        },
+        {
+            "before": [
+                "c",
+                "a",
+                "j"
+            ],
+            "after": [
+                "\"",
+                "_"
+            ],
+            "commands": [
+                "expand-selection-to-scope.expand",
+                "expand-selection-to-scope.expand",
+                "extension.vim_delete",
+                "extension.vim_insert"
+            ]
+        },
+        {
+            "before": [
+                "d",
+                "i",
+                "j"
+            ],
+            "after": [
+                "\"",
+                "_"
+            ],
+            "commands": [
+                "expand-selection-to-scope.expand",
+                "extension.vim_delete"
+            ]
+        },
+        {
+            "before": [
+                "d",
+                "a",
+                "j"
+            ],
+            "after": [
+                "\"",
+                "_"
+            ],
+            "commands": [
+                "expand-selection-to-scope.expand",
+                "expand-selection-to-scope.expand",
+                "extension.vim_delete"
+            ]
+        },
+        // Quote text objects: ciq/caq/diq/daq = change/delete inner/outer quote
+        {
+            "before": [
+                "c",
+                "i",
+                "q"
+            ],
+            "after": [
+                "\"",
+                "_"
+            ],
+            "commands": [
+                "extension.selectEitherQuote",
+                "extension.vim_delete",
+                "extension.vim_insert"
+            ]
+        },
+        {
+            "before": [
+                "c",
+                "a",
+                "q"
+            ],
+            "after": [
+                "\"",
+                "_"
+            ],
+            "commands": [
+                "extension.selectEitherQuote",
+                "expand_region",
+                "extension.vim_delete",
+                "extension.vim_insert"
+            ]
+        },
+        {
+            "before": [
+                "d",
+                "a",
+                "q"
+            ],
+            "after": [
+                "\"",
+                "_"
+            ],
+            "commands": [
+                "extension.selectEitherQuote",
+                "expand_region",
+                "extension.vim_delete"
+            ]
+        },
+        {
+            "before": [
+                "d",
+                "i",
+                "q"
+            ],
+            "after": [
+                "\"",
+                "_"
+            ],
+            "commands": [
+                "extension.selectEitherQuote",
+                "extension.vim_delete"
+            ]
+        },
+        // Argument text objects: ci,/ca,/di,/da, = change/delete inner/outer argument
+        {
+            "before": [
+                "c",
+                "i",
+                ","
+            ],
+            "after": [
+                "\"",
+                "_",
+                "c",
+                "i",
+                "a"
+            ]
+        },
+        {
+            "before": [
+                "c",
+                "a",
+                ","
+            ],
+            "after": [
+                "\"",
+                "_",
+                "c",
+                "a",
+                "a"
+            ]
+        },
+        {
+            "before": [
+                "d",
+                "i",
+                ","
+            ],
+            "after": [
+                "\"",
+                "_",
+                "d",
+                "i",
+                "a"
+            ]
+        },
+        {
+            "before": [
+                "d",
+                "a",
+                ","
+            ],
+            "after": [
+                "\"",
+                "_",
+                "d",
+                "a",
+                "a"
+            ]
+        },
+        // CamelCase motion (w/e/b → subword, W/B → word original)
+        {
+            "before": [
+                "w"
+            ],
+            "after": [
+                "leader",
+                "w"
+            ]
+        },
+        {
+            "before": [
+                "e"
+            ],
+            "after": [
+                "leader",
+                "e"
+            ]
+        },
+        {
+            "before": [
+                "b"
+            ],
+            "after": [
+                "leader",
+                "b"
+            ]
+        },
+        {
+            "before": [
+                "W"
+            ],
+            "after": [
+                "w"
+            ]
+        },
+        {
+            "before": [
+                "B"
+            ],
+            "after": [
+                "b"
+            ]
+        },
+        // CamelCase text objects: ciw/diw = subword, cio/dio = full word
+        {
+            "before": [
+                "c",
+                "i",
+                "w"
+            ],
+            "after": [
+                "\"",
+                "_",
+                "c",
+                "i",
+                "leader",
+                "w"
+            ]
+        },
+        {
+            "before": [
+                "c",
+                "i",
+                "o"
+            ],
+            "after": [
+                "\"",
+                "_",
+                "c",
+                "i",
+                "w"
+            ]
+        },
+        {
+            "before": [
+                "d",
+                "i",
+                "o"
+            ],
+            "after": [
+                "\"",
+                "_",
+                "d",
+                "i",
+                "w"
+            ]
+        },
+        {
+            "before": [
+                "d",
+                "i",
+                "w"
+            ],
+            "after": [
+                "\"",
+                "_",
+                "d",
+                "i",
+                "leader",
+                "w"
+            ]
+        },
+        // EasyMotion
+        {
+            "before": [
+                "leader",
+                "leader"
+            ],
+            "after": [
+                "leader",
+                "leader",
+                "s"
+            ]
+        },
+        {
+            "before": [
+                "leader",
+                "l"
+            ],
+            "after": [
+                "leader",
+                "leader",
+                "leader",
+                "b",
+                "d",
+                "j",
+                "k"
+            ]
+        },
+        {
+            "before": [
+                "leader",
+                "w"
+            ],
+            "after": [
+                "leader",
+                "leader",
+                "leader",
+                "b",
+                "d",
+                "w"
+            ]
+        },
+        {
+            "before": [
+                "leader",
+                "W"
+            ],
+            "after": [
+                "leader",
+                "leader",
+                "leader",
+                "j"
+            ]
+        },
+        {
+            "before": [
+                "leader",
+                "j"
+            ],
+            "after": [
+                "leader",
+                "leader",
+                "j"
+            ]
+        },
+        {
+            "before": [
+                "leader",
+                "k"
+            ],
+            "after": [
+                "leader",
+                "leader",
+                "k"
+            ]
+        },
+        // Paste below sem poluir register
+        {
+            "before": [
+                "leader",
+                "p"
+            ],
+            "after": [
+                "j",
+                "p"
+            ]
+        },
+        // Double ESC = clear search highlight
+        {
+            "before": [
+                "<esc>",
+                "<esc>"
+            ],
+            "commands": [
+                ":nohl"
+            ],
+            "after": [
+                "<esc>"
+            ]
+        },
+        // Undo/redo
+        {
+            "before": [
+                "u"
+            ],
+            "after": [],
+            "commands": [
+                "undo"
+            ]
+        },
+        {
+            "before": [
+                "<C-r>"
+            ],
+            "after": [],
+            "commands": [
+                "redo"
+            ]
+        },
+        // Comment toggle
+        {
+            "before": [
+                "<leader>",
+                ";"
+            ],
+            "commands": [
+                "editor.action.commentLine"
+            ]
+        }
+    ],
+    // ==========================================================
+    // Extensões — Altr (navegação entre arquivos relacionados)
+    // ==========================================================
+    "altr.rules": [
+        [
+            "src/%.js",
+            "src/%.test.js",
+            "test/%.js",
+            "test/%.test.js"
+        ],
+        [
+            "web/%/%.ex",
+            "lib/%/%.ex",
+            "lib/%/%.html.heex"
+        ],
+        [
+            "app/%/%.rb",
+            "test/%/%_test.rb"
+        ]
+    ],
+    // ==========================================================
+    // Extensões — Claude Code
+    // ==========================================================
+    "claudeCode.preferredLocation": "sidebar",
+    // ==========================================================
+    // Misc — Explorer, segurança, remote
+    // ==========================================================
+    "explorer.confirmDragAndDrop": false,
+    "remote.autoForwardPortsSource": "hybrid",
+	"security.workspace.trust.untrustedFiles": "open",
+	"antigravity.marketplaceGalleryItemURL": "https://marketplace.visualstudio.com/items",
+	"antigravity.marketplaceExtensionGalleryServiceURL": "https://marketplace.visualstudio.com/_apis/public/gallery"
+}

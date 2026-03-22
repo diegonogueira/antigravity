@@ -1,0 +1,36 @@
+disabled: []
+enabled:
+  - id: Anthropic.claude-code
+    uuid: 3c13ae49-babe-45fe-8c48-5e45077a62bf
+  - id: bradlc.vscode-tailwindcss
+    uuid: 4db62a7c-7d70-419c-96d2-6c3a4dc77ea5
+  - id: Cameron.rerun-last-command
+    uuid: 4be98a26-bf5a-47fc-a4fc-69a13e889899
+  - id: creasty.vscode-altr
+    uuid: c8e0be95-d968-4923-b538-fbe7d609f89f
+  - id: DotJoshJohnson.xml
+    uuid: 0cb81da2-1880-4755-9995-0ae9cc728e20
+  - id: elixir-lsp.elixir-ls
+    uuid: 3ce8b20f-5545-4865-a1b9-f0a1fbda28e3
+  - id: fabiospampinato.vscode-terminals
+    uuid: 0bb988b3-483e-4267-963c-b12b4ab6e029
+  - id: JakeBecker.elixir-ls
+    uuid: bc64531a-9b98-46f5-8ef9-88334d02cd60
+  - id: johnpapa.vscode-peacock
+    uuid: 5a7017bf-c571-4d77-b902-6e56b16f539a
+  - id: mhutchie.git-graph
+    uuid: 438221f8-1107-4ccd-a6fe-f3b7fe0856b7
+  - id: phoenixframework.phoenix
+    uuid: 47b95e0f-414f-4fee-b6e4-840444ddd9c0
+  - id: RoyalMist.vscode-eex-format
+    uuid: b89a4a50-dd58-4c3f-9e84-3eb5c2ed3c1f
+  - id: samuel-pordeus.elixir-test
+    uuid: 64694508-c3a4-424d-a1b3-ba6cea6a4530
+  - id: vittorioromeo.expand-selection-to-scope
+    uuid: 774a0064-7683-400f-9210-02be20e0bd2e
+  - id: vscodevim.vim
+    uuid: d96e79c6-8b25-4be3-8545-0e0ecefcae03
+  - id: zhuangtongfa.material-theme
+    uuid: 26a529c9-2654-4b95-a63f-02f6a52429e6
+  - id: zokugun.cron-tasks
+    uuid: b7bbbbd5-7a39-4312-87aa-ef6a41de67fb
